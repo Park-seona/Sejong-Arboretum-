@@ -498,22 +498,83 @@ body.menu_active .menu-overlay {
 
 
 /* 퀵메뉴 */
+.quick-wrap {
+    width: 220px;
+}
+
+/* 바로가기 버튼 */
+.quick-label {
+    width: 100%;
+    height: 60px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* background:#46A574; */
+    background: linear-gradient(
+    135deg,
+    #57B878 0%,
+    #7CCFD7 100%
+    );
+    border-radius:18px;
+
+    color:#fff;
+    font-size:20px;
+    font-weight:700;
+
+    margin-bottom:14px;
+}
+
+/* 카드 */
+.quick-menu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    background:#fff;
+    border-radius: 32px;
+    box-shadow:0 0 8px rgba(183,183,183,.25);
+    /* min-height: 874px; */
+    padding: 26px 0;
+}
+
+/* 메뉴 */
+.quick-item{
+    width: 176px;
+    height: 176px;
+
+    margin: 0 auto;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap: 18px;
+
+    text-decoration:none;
+    color:#222;
+}
+
+.quick-item span {
+  font-size: 20px;
+  font-weight: 700;
+}
 
 /* 🔹 배경 영역 */
-.quick-wrap {
+/* .quick-wrap {
   max-width: 1880px;
   margin: 0 auto;
   background-color: #fff;
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-size: cover; /* 잔디 꽉 채우기 */
-}
+  background-size: cover; 
+} */
 
 /* 내용 콘텐츠 */
-.quick-box-wrap {
+/* .quick-box-wrap {
   display: flex;
   justify-content: center;
-  /* padding: clamp(72px, 6vw, 108px) 0; */
   min-height: 180px;
   padding: 24px;
   gap: 5rem;
@@ -535,9 +596,7 @@ body.menu_active .menu-overlay {
   gap: 20px;
 
   background-color: #fff;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px); /* Safari */
-  /* box-shadow: 0 0 8px 0 #EDEDED; */
+  box-shadow: 0px 0px 8px 0px rgba(183, 183, 183, 0.25);
   border-radius: 30px;
   cursor: pointer;
 }
@@ -552,7 +611,7 @@ body.menu_active .menu-overlay {
 .quick-box span {
   font-family: 'Pretendard', sans-serif;
   font-weight: 700;
-}
+} */
 
 
 
@@ -572,6 +631,7 @@ body.menu_active .menu-overlay {
   align-items: flex-start;
   gap: 45px; /* 왼쪽 텍스트 영역과 슬라이더 사이 간격 */
   position: relative;
+  border-radius: 30px;
 }
 
 
@@ -850,10 +910,12 @@ body.menu_active .menu-overlay {
 
 /* ===== 전체 섹션 ===== */
 .pick_con{
-  background:#fbfaf4;
+  background:#F9F8F3;
   max-width:1880px;
   margin:0 auto;
-  padding: 85px 0 85px 140px;
+  /* padding: 85px 0 85px 140px; */
+  padding: 85px 140px;
+  border-radius: 30px;
 }
 
 /* course 기준 */
@@ -1210,7 +1272,13 @@ body.menu_active .menu-overlay {
 
 .footer-con {
   display: flex;
-  background-color: #1D342A  ;
+  /* background-color: #1D342A; */
+  background: linear-gradient(
+    90deg,
+    #153B2C 0%,
+    #1F4F46 50%,
+    #21483C 100%
+  );
   color: #fff;
   /* max-width: 100%;  */
   max-width: 1920px;
