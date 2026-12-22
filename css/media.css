@@ -746,6 +746,33 @@
 
 /* ===== 480px 이하 (모바일) ===== */
 @media screen and (max-width: 480px) {
+    .mega-inner {
+        width: 100%;
+        min-width: 0;
+    }
+    .mega-center {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .mega-links {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        width: 100%;
+    }
+
+    .mega-links a {
+        font-size: 13px;
+        gap: 5px;
+    }
+
     .inner {
         display: flex;
         flex-direction: column;
