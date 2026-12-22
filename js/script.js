@@ -1,154 +1,3 @@
-// 이전 클래스명 바꾸기 전, 스크롤바 위치까지 완벽했던 거 ㄱㄱㄱ
-
-// document.addEventListener('DOMContentLoaded', () => {
-//   const swiperEl = document.querySelector('.mySwiper');
-//   if (!swiperEl) return;
-
-//   const toggleBtn = document.querySelector('.toggle');
-//   if (!toggleBtn) return;
-
-//   // ✅ SVG 아이콘 (원하면 너 스타일로 교체 가능)
-//   const PLAY_ICON = `
-//     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-//       <polygon points="8,6 18,12 8,18"
-//                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-//     </svg>
-//   `;
-//   const PAUSE_ICON = `
-//     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-//       <line x1="9" y1="6" x2="9" y2="18"
-//             stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-//       <line x1="15" y1="6" x2="15" y2="18"
-//             stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-//     </svg>
-//   `;
-
-//   let isPlaying = true;       // autoplay 상태
-//   let pausedByHover = false;  // hover로 멈춘 건지
-
-//   const swiper = new Swiper('.mySwiper', {
-//     slidesPerView: 4,
-//     slidesPerGroup: 1,
-//     spaceBetween: 46,
-//     centeredSlides: false,
-//     loop: true,
-
-//     autoplay: {
-//       delay: 2500,
-//       disableOnInteraction: false,
-//     },
-
-//     navigation: { 
-//       nextEl: '.next',
-//       prevEl: '.prev',
-//     },
-
-//     scrollbar: {
-//       el: '.swiper-scrollbar',
-//       draggable: true,
-//       hide: false,
-//     },
-
-//     breakpoints: {
-//       0: { slidesPerView: 1.2, spaceBetween: 16 },
-//       640: { slidesPerView: 2, spaceBetween: 24 },
-//       1024: { slidesPerView: 3, spaceBetween: 36 },
-//       1280: { slidesPerView: 4, spaceBetween: 46 },
-//     },
-//   });
-
-//   // ✅ 버튼 UI 변경(무조건 innerHTML로 통제)
-//   function setToggleUI(playing) {
-//     toggleBtn.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
-//     toggleBtn.setAttribute('aria-label', playing ? '자동 재생 정지' : '자동 재생 시작');
-//     toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-//   }
-
-//   // ✅ Swiper 실제 autoplay 상태로 초기 UI 맞추기
-//   // (init 직후 autoplay.running 값을 신뢰)
-//   isPlaying = !!(swiper.autoplay && swiper.autoplay.running);
-//   setToggleUI(isPlaying);
-
-//   // 토글 클릭
-//   toggleBtn.addEventListener('click', () => {
-//     if (isPlaying) {
-//       swiper.autoplay.stop();
-//       isPlaying = false;
-//       pausedByHover = false; // 사용자가 직접 멈춘 것
-//       setToggleUI(false);
-//     } else {
-//       swiper.autoplay.start();
-//       isPlaying = true;
-//       setToggleUI(true);
-//     }
-//   });
-
-//   // autoplay 이벤트 동기화(안정)
-//   swiper.on('autoplayStart', () => {
-//     isPlaying = true;
-//     setToggleUI(true);
-//   });
-//   swiper.on('autoplayStop', () => {
-//     isPlaying = false;
-//     setToggleUI(false);
-//   });
-
-//   // ✅ hover: 올리면 stop / 나가면 start (hover로 멈춘 경우만)
-//   swiperEl.addEventListener('mouseenter', () => {
-//     if (isPlaying) {
-//       pausedByHover = true;
-//       swiper.autoplay.stop(); // 여기서 UI는 autoplayStop 이벤트가 바꿔줌
-//     }
-//   });
-
-//   swiperEl.addEventListener('mouseleave', () => {
-//     if (pausedByHover) {
-//       pausedByHover = false;
-//       swiper.autoplay.start(); // 여기서 UI는 autoplayStart 이벤트가 바꿔줌
-//     }
-//   });
-
-//   // (선택) 마우스 움직일 때만 스크롤바 표시
-//   let hideTimer;
-//   swiperEl.addEventListener('mousemove', () => {
-//     swiperEl.classList.add('is-active');
-//     clearTimeout(hideTimer);
-//     hideTimer = setTimeout(() => {
-//       swiperEl.classList.remove('is-active');
-//     }, 1200);
-//   });
-// });
-
-
-// 메인 이미지 슬라이드 (섹션 1)
-// document.addEventListener('DOMContentLoaded', () => {
-//   const mainSwiperEl = document.querySelector('.mainSwiper');
-//   if (!mainSwiperEl) return;
-
-//   const mainSwiper = new Swiper(mainSwiperEl, {
-//     loop: true,
-
-//     navigation: {
-//       nextEl: '.mainSwiper .swiper-button-next',
-//       prevEl: '.mainSwiper .swiper-button-prev',
-//     },
-
-//     pagination: {
-//       el: '.mainSwiper .swiper-pagination',
-//       clickable: true,
-//     },
-
-//     mousewheel: {
-//       forceToAxis: true,   // ✅ 세로 스크롤 시 슬라이드 이동 방지
-//     },
-
-//     keyboard: {
-//       enabled: true,
-//       onlyInViewport: true,
-//     },
-//   });
-// });
-
 // 메인 슬라이드 - 무한 루프 설정
 document.addEventListener('DOMContentLoaded', () => {
   const mainSwiperEl = document.querySelector('.mainSwiper');
@@ -216,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!link || !mega) return;
 
     link.addEventListener('click', (e) => {
-      if (window.innerWidth > 768) return;
+      if (window.innerWidth > 880) return;
 
       e.preventDefault();
 
@@ -233,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 화면 커지면 모바일 상태 초기화
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > 880) {
       nav.classList.remove('is-open');
       toggle.classList.remove('is-open');
 
@@ -244,6 +93,162 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+
+// 메인 이미지 슬라이드 - 수목원
+const slider = document.querySelector(".hero-slider");
+
+const slideTrack = slider.querySelector(".slide-track");
+const slides = slider.querySelectorAll(".slide");
+
+const prevBtn = slider.querySelector(".slide-prev");
+const nextBtn = slider.querySelector(".slide-next");
+const toggleBtn = slider.querySelector(".slide-toggle");
+
+const currentNumber = slider.querySelector(".current-number");
+const totalNumber = slider.querySelector(".total-number");
+const progressBar = slider.querySelector(".indicator-progress");
+
+const totalSlides = slides.length;
+
+let currentIndex = 0;
+let autoSlide;
+let isPlaying = true;
+
+
+// 숫자 두 자리 표기
+function formatNumber(number) {
+  return String(number).padStart(2, "0");
+}
+
+
+// 전체 슬라이드 개수 표시
+totalNumber.textContent = formatNumber(totalSlides);
+
+
+// 슬라이드 이동 및 인디케이터 업데이트
+function updateSlide() {
+
+  slideTrack.style.transform =
+    `translateX(-${currentIndex * 100}%)`;
+
+  currentNumber.textContent =
+    formatNumber(currentIndex + 1);
+
+  progressBar.style.width =
+    `${((currentIndex + 1) / totalSlides) * 100}%`;
+
+  slides.forEach((slide, index) => {
+    slide.setAttribute(
+      "aria-hidden",
+      index !== currentIndex
+    );
+  });
+
+}
+
+
+// 다음 슬라이드
+function nextSlide() {
+
+  currentIndex = (currentIndex + 1) % totalSlides;
+
+  updateSlide();
+
+}
+
+
+// 이전 슬라이드
+function prevSlide() {
+
+  currentIndex =
+    (currentIndex - 1 + totalSlides) % totalSlides;
+
+  updateSlide();
+
+}
+
+
+// 자동 슬라이드 시작
+function startAutoSlide() {
+
+  clearInterval(autoSlide);
+
+  autoSlide = setInterval(nextSlide, 5000);
+
+}
+
+
+// 자동 슬라이드 정지
+function stopAutoSlide() {
+
+  clearInterval(autoSlide);
+
+}
+
+
+// 자동 슬라이드 재설정
+function resetAutoSlide() {
+
+  stopAutoSlide();
+
+  if (isPlaying) {
+    startAutoSlide();
+  }
+
+}
+
+
+// 다음 버튼 클릭
+nextBtn.addEventListener("click", () => {
+
+  nextSlide();
+  resetAutoSlide();
+
+});
+
+
+// 이전 버튼 클릭
+prevBtn.addEventListener("click", () => {
+
+  prevSlide();
+  resetAutoSlide();
+
+});
+
+
+// 자동 재생 및 일시정지
+toggleBtn.addEventListener("click", () => {
+
+  isPlaying = !isPlaying;
+
+  if (isPlaying) {
+
+    startAutoSlide();
+
+    toggleBtn.textContent = "Ⅱ";
+    toggleBtn.setAttribute(
+      "aria-label",
+      "자동 재생 일시정지"
+    );
+
+  } else {
+
+    stopAutoSlide();
+
+    toggleBtn.textContent = "▶";
+    toggleBtn.setAttribute(
+      "aria-label",
+      "슬라이드 자동 재생"
+    );
+
+  }
+
+});
+
+
+// 초기 실행
+updateSlide();
+startAutoSlide();
 
 
 
@@ -324,6 +329,246 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+
+// 추천코스 - 위치 인터렉션
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 추천 코스 영역만 선택
+    const courseRoot = document.querySelector('#course');
+
+    if (!courseRoot) return;
+
+    const panels = courseRoot.querySelectorAll('.course-panel');
+
+
+    panels.forEach((panel) => {
+
+        // 지도 위치 아이콘
+        const points = panel.querySelectorAll(
+            '.route-point[data-spot]'
+        );
+
+        // 하단 전시원 카드
+        const cards = panel.querySelectorAll(
+            '.pick-card[data-spot]'
+        );
+
+        const items = [...points, ...cards];
+
+
+        // 해당 위치 및 카드 활성화
+        function activateSpot(spot) {
+
+            items.forEach((item) => {
+
+                item.classList.toggle(
+                    'is-linked',
+                    item.dataset.spot === spot
+                );
+
+            });
+
+        }
+
+
+        // 활성화 해제
+        function resetSpot() {
+
+            items.forEach((item) => {
+
+                item.classList.remove('is-linked');
+
+            });
+
+        }
+
+
+        // 위치 아이콘 및 카드 연동
+        items.forEach((item) => {
+
+            item.addEventListener('pointerenter', (e) => {
+
+                if (e.pointerType === 'touch') return;
+
+                activateSpot(item.dataset.spot);
+
+            });
+
+
+            item.addEventListener('pointerleave', (e) => {
+
+                if (e.pointerType === 'touch') return;
+
+                const focused = items.find(
+                    (el) => el === document.activeElement
+                );
+
+                if (focused) {
+                    activateSpot(focused.dataset.spot);
+                } else {
+                    resetSpot();
+                }
+
+            });
+
+
+            // 키보드 포커스
+            item.addEventListener('focus', () => {
+
+                activateSpot(item.dataset.spot);
+
+            });
+
+            item.addEventListener('blur', () => {
+
+                resetSpot();
+
+            });
+
+        });
+
+
+        // 모바일 위치 버튼 터치
+        points.forEach((point) => {
+
+            point.addEventListener('click', () => {
+
+                activateSpot(point.dataset.spot);
+
+            });
+
+        });
+
+    });
+
+
+    // 코스 변경 시 활성화 상태 초기화
+    const courseBtns = courseRoot.querySelectorAll('.course-btn');
+
+    courseBtns.forEach((btn) => {
+
+        btn.addEventListener('click', () => {
+
+            courseRoot.querySelectorAll('.is-linked')
+                .forEach((item) => {
+
+                    item.classList.remove('is-linked');
+
+                });
+
+        });
+
+    });
+
+});
+
+
+
+// 경로 인터렉션 - 마우스 호버 유도하기
+document.addEventListener('DOMContentLoaded', () => {
+
+    const section = document.querySelector('.pick_con');
+
+    if (!section) return;
+
+    // 모션 감소 설정 시 자동 효과 생략
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    let startTimer;
+    let resetTimer;
+    let demoItems = [];
+    let hasInteracted = false;
+
+    // 실제 사용자 조작 시 자동 효과 중단
+    function stopDemo() {
+
+        hasInteracted = true;
+
+        clearTimeout(startTimer);
+        clearTimeout(resetTimer);
+
+        demoItems.forEach((item) => {
+            item.classList.remove('is-linked');
+        });
+
+        demoItems = [];
+
+        observer.disconnect();
+
+        section.removeEventListener('pointerover', stopDemo, true);
+        section.removeEventListener('focusin', stopDemo, true);
+        section.removeEventListener('pointerdown', stopDemo, true);
+
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (!entry.isIntersecting || hasInteracted) return;
+
+            const activePanel = section.querySelector(
+                '.course-panel.active'
+            );
+
+            if (!activePanel) return;
+
+            const firstCard = activePanel.querySelector(
+                '.pick-card[data-spot]'
+            );
+
+            if (!firstCard) return;
+
+            const spot = firstCard.dataset.spot;
+
+            const firstPoint = Array.from(
+                activePanel.querySelectorAll('.route-point[data-spot]')
+            ).find((point) => point.dataset.spot === spot);
+
+            if (!firstPoint) return;
+
+            // 섹션 진입 0.5초 후 자동 활성화
+            startTimer = setTimeout(() => {
+
+                if (hasInteracted) return;
+
+                demoItems = [firstCard, firstPoint];
+
+                demoItems.forEach((item) => {
+                    item.classList.add('is-linked');
+                });
+
+                // 1.8초 유지 후 원래 상태로 복귀
+                resetTimer = setTimeout(() => {
+
+                    demoItems.forEach((item) => {
+                        item.classList.remove('is-linked');
+                    });
+
+                    demoItems = [];
+
+                }, 1800);
+
+            }, 500);
+
+            // 최초 진입 시 한 번만 실행
+            observer.unobserve(section);
+
+        });
+
+    }, {
+        threshold: 0.4
+    });
+
+    section.addEventListener('pointerover', stopDemo, true);
+    section.addEventListener('focusin', stopDemo, true);
+    section.addEventListener('pointerdown', stopDemo, true);
+
+    observer.observe(section);
+
+});
 
 
 
@@ -456,44 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// ( 섹션 5 ) - 추천 코스
-// document.addEventListener('DOMContentLoaded', () => {
-//   const buttons = document.querySelectorAll('.course-btn');
-//   const panels  = document.querySelectorAll('.course-panel');
 
-//   if (buttons.length === 0 || panels.length === 0) return;
-
-//   function openCourse(courseNumber){
-//     // 버튼 active + aria-selected
-//     buttons.forEach(btn => {
-//       const isActive = btn.dataset.course === courseNumber;
-//       btn.classList.toggle('active', isActive);
-//       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-//     });
-
-//     // 패널 show/hide
-//     panels.forEach(panel => {
-//       const isTarget = panel.id === `course-panel-${courseNumber}`;
-//       if (isTarget) {
-//         panel.classList.add('active');
-//         panel.hidden = false;
-//       } else {
-//         panel.classList.remove('active');
-//         panel.hidden = true;
-//       }
-//     });
-//   }
-
-//   // 클릭 이벤트
-//   buttons.forEach(btn => {
-//     btn.addEventListener('click', () => {
-//       openCourse(btn.dataset.course);
-//     });
-//   });
-
-//   // 초기 상태
-//   openCourse('1');
-// });
 
 // 추천 코스 - 토글 버튼
 document.addEventListener('DOMContentLoaded', () => {

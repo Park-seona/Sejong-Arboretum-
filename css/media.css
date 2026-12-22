@@ -33,6 +33,10 @@
         height: auto;
     }
 
+    .inner {
+        padding: 0 20px;
+    }
+
     .all_header {
         margin-left: 0;
     }
@@ -114,7 +118,7 @@
 
 
 /* ===== 1024px 이하 (태블릿) ===== */
-@media screen and (max-width: 1024px) and (min-width: 768px){
+@media screen and (max-width: 1024px) and (min-width: 880px){
     .event_con {
         display: flex;
         flex-direction: column;
@@ -181,13 +185,37 @@
        display: block;
     }
 
-    .quick-box-wrap {
-        gap: 2rem;
+    .inner {
+        display: flex;
+        flex-direction: column;
     }
 
-    .quick-box-flex {
-       display: flex;
-       gap: 2rem;
+    /* 메인 슬라이드 */
+    .hero-inner {
+        width: calc(100% - 80px);
+        max-width: 1584px;
+        margin: 0 auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+    .hero-quick {
+        width: auto;
+    }
+    
+
+    .quick-wrap {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .quick-menu {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width: auto;
     }
 
     .april_con {
@@ -240,7 +268,11 @@
         display: flex;
         gap: 4rem;
     }
-    
+
+    .all_title_row2 {
+        justify-content: center;
+    }
+
 
     .footer-con {
         display: block;
@@ -296,7 +328,7 @@
 
 
 /* ===== 768px 이하 (모바일 큰 화면) ===== */
-@media screen and (max-width: 768px){
+@media screen and (max-width: 880px){
     .icon-btn {
         display: none;
     }
@@ -433,20 +465,49 @@
         font-size: 1rem;
     }
 
-    .quick-box-wrap {
+    .inner {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 2rem;
     }
 
-    .quick-box-flex {
-       display: flex;
-       gap: 2.875rem;
+    /* 메인 슬라이드 */
+    .hero-inner {
+        width: calc(100% - 80px);
+        max-width: 1584px;
+        margin: 0 auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
     }
 
-    .quick-box span {
-        font-size: 16px;
+    /* 인디케이터 위치 조정 */
+    .slide-indicator {
+        right: auto;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        width: max-content;
+    }
+    
+    .hero-quick {
+        width: auto;
+        height: auto;
+    }
+
+    .quick-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 132px);
+        gap: 16px;
+        width: 100%;
+    }
+
+    .quick-menu {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width: auto;
     }
 
     .event_con {
@@ -468,15 +529,6 @@
       flex-wrap:wrap;
       gap: 10px;
     }
-
-    /* 모바일에서는 hover UX가 별로라서 기본적으로 메가를 닫아두는 편 */
-    /* .mega {
-        display: none;
-    } */
-
-    /* .pc-nav {
-        display: none;
-    } */
 
     #mobile-nav {
        width: 100%;
@@ -521,6 +573,10 @@
        height: 100%;
        object-fit: contain;
        display: block;
+    }
+
+    .menu-reserv-btn {
+        display: none;
     }
 
     .april_con {
@@ -621,6 +677,12 @@
         object-fit: contain;
     }
 
+    .course .walk-icon {
+        width: 24px;
+        height: 28px;
+        bottom: calc(100% + 8px);
+    }
+
     .route-map img {
         display: inline-block;
         width: 80%;
@@ -684,6 +746,51 @@
 
 /* ===== 480px 이하 (모바일) ===== */
 @media screen and (max-width: 480px) {
+    .inner {
+        display: flex;
+        flex-direction: column;
+    }
+
+
+    /* 메인 슬라이드 */
+    .hero-inner {
+        width: calc(100% - 80px);
+        max-width: 1584px;
+        margin: 0 auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .hero-quick {
+        width: auto;
+        height: auto;
+    }
+
+    .hero-copy p {
+        font-size: 16px;
+    }
+
+    .hero-copy h2 {
+        font-size: 20px;
+    }
+
+    .quick-wrap {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .mb-quick-wrap {
+        display: flex;
+    }
+
+    .quick-menu {
+        display: flex;
+        flex-direction: column;
+        width: auto;
+    }
     
     .photo_con {
         padding: 85px 40px;

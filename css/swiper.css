@@ -46,14 +46,14 @@ body {
 
 /* 왼쪽 */
 .mainSwiper{
-    flex:1;
-    min-width:0;
-    height:950px;
+    flex: 1;
+    min-width: 0;
+    /* height: 950px; */
 }
 
 /* 오른쪽 */
 .quick-menu {
-    width: 220px;
+    width: 100%;
     flex-shrink:0;
 }
 
@@ -63,13 +63,12 @@ body {
 }
 
 .quick-item:hover{
-    transform: translateY(-8px);
     border-radius: 24px;
     background: #F5FAF7;
 }
 
 .quick-item:hover img{
-    transform: scale(1.08);
+    transform: scale(1.1);
 }
 
 .visual-box {
@@ -90,8 +89,8 @@ body {
 /* 메인 텍스트 */
 .visual-text {
   position: absolute;
-  top: 70px;
-  left: 70px;
+  left: 64px;
+  bottom: 90px;
   z-index: 2;
   color: #fff;
 }
@@ -112,11 +111,11 @@ body {
 /* 운영정보 카드 */
 .main-info-box {
   position: absolute;
-  top: 220px;
-  left: 70px;
+  left: 64px;
+  top: 60px;
   z-index: 2;
   background: #fff;
-  border-radius: 24px;
+  border-radius: 20px;
   padding: 14px 18px;
 }
 
@@ -136,13 +135,14 @@ body {
 .info-title {
   font-weight: 700;
   font-size: 20px;
+  line-height: 1;
 }
 
 .info-content {
   display: flex;
   align-items: center;
   gap: 36px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .info-sub-col {
@@ -151,7 +151,7 @@ body {
   justify-content: flex-start;
   text-align: left;
   gap: 8px;
-  font-size: 20px;
+  font-size: 17px;
 }
 
 .info-sub-col2 {
@@ -160,7 +160,7 @@ body {
   justify-content: flex-end;
   text-align: right;
   gap: 8px;
-  font-size: 20px;
+  font-size: 17px;
 }
 
 .info-sub-col span {
