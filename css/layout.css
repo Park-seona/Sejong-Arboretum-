@@ -1617,6 +1617,7 @@ body.menu_active .menu-overlay {
   font-size: 18px;
   font-weight: 700;
   color: #fff;
+  line-height: 1.3;
 }
 
 /* 반응형 */
