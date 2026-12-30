@@ -2429,10 +2429,30 @@ body.menu_active .menu-overlay {
   gap: 10px;
 }
 
-.call-wrap {
+.title-call-wrap {
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  gap: 10px;
+}
+
+.title-call-wrap p {
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.title-call-wrap h2 {
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.call-wrap {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  line-height: 1.5;
   gap: 4px;
+  font-weight: 500;
 }
 
 .deco-line {
@@ -2489,5 +2509,5 @@ body.menu_active .menu-overlay {
   bottom: 96px;
   display: flex;
   gap: 34px;
-  color: #9e9e9e;
+  color: #849992;
 }
